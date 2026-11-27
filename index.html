@@ -515,7 +515,7 @@
     <div class="stat-strip">
       <div class="stat"><span class="stat-value">31%</span><span class="stat-label">of tickets aren't tech issues</span></div>
       <div class="stat"><span class="stat-value">8</span><span class="stat-label">issue types covered</span></div>
-      <div class="stat"><span class="stat-value">29</span><span class="stat-label">known patterns documented</span></div>
+      <div class="stat"><span class="stat-value">30</span><span class="stat-label">known patterns documented</span></div>
     </div>
   </div>
 
@@ -616,7 +616,7 @@
           opts: [
             { label: "Yes — instant payout to a card", out: {
                 type:"good", title:"Not a tech issue — payout went to an unconnected destination",
-                body:["Instant payouts to a debit card are a separate path from standard ACH deposits to the linked bank account, and banking data is only pulled through Plaid.","If that specific card isn't connected via Plaid (check Banks & Integrations), the payout will never appear in the feed — the funds went out successfully, they're just not shared with us.","If the card was later swapped out on Stripe's side, the Merchant Payments Report may show “NO DESTINATION DATA” for it — that's a display limitation from the old card being removed, not a sign anything's wrong."]
+                body:["Instant payouts to a debit card are a separate path from standard ACH deposits to the linked bank account, and banking data is only pulled through Plaid.","If that specific card isn't connected via Plaid (check Banks & Integrations), the payout will never appear in the feed — the funds went out successfully, they're just not shared with us.","If the card was later swapped out on Stripe's side, the Merchant Payments Report may show “NO DESTINATION DATA” for it — that's a display limitation from the old card being removed, not a sign anything's wrong.","If it shows NO DESTINATION DATA *and* there's no bank-feed deposit to match it to, the payout is still sitting in Tight under HCP Stripe Payments — but the other side has landed in Uncategorized Expense, which misstates the books even though the cash is fully accounted for.","Before marking the month complete: first check the HCP Instant Advance account in Tight — if the payout is already recorded there, reconcile against that entry instead so it isn't double-counted.","If it's not in Instant Advance, ask your TL to confirm which bank account the Pro's removed card was tied to (Tight and Stripe can't surface that once the card's gone), then recategorize the Uncategorized Expense line as a transfer from HCP Stripe Payments to that account — adding the account in Tight first if it isn't connected yet."]
             }},
             { label: "No — standard deposit to the linked bank account", next:true }
           ]
@@ -1142,7 +1142,7 @@
 </script>
 
 <footer>
-  <span>Sourced from Slack (#accounting_requests, #hurdlr-housecallpro-support, #hcp_help, #bookkeeper_chat) and Judy Gingerich's <a href="https://housecall.atlassian.net/wiki/spaces/INHA/pages/3871081125/Check+Here+First+Troubleshooting+Quick+Reference+Guide+for+BKs+and+TLs" target="_blank" rel="noopener">"Check Here First" SOP</a> &middot; last updated October 2026</span>
+  <span>Sourced from Slack (#accounting_requests, #hurdlr-housecallpro-support, #hcp_help, #bookkeeper_chat) and Judy Gingerich's <a href="https://housecall.atlassian.net/wiki/spaces/INHA/pages/3871081125/Check+Here+First+Troubleshooting+Quick+Reference+Guide+for+BKs+and+TLs" target="_blank" rel="noopener">"Check Here First" SOP</a> &middot; last updated November 2026</span>
   <span>Tight/Hurdlr changes often — flag anything stale to your TL</span>
 </footer>
 
