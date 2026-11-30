@@ -515,7 +515,7 @@
     <div class="stat-strip">
       <div class="stat"><span class="stat-value">31%</span><span class="stat-label">of tickets aren't tech issues</span></div>
       <div class="stat"><span class="stat-value">8</span><span class="stat-label">issue types covered</span></div>
-      <div class="stat"><span class="stat-value">30</span><span class="stat-label">known patterns documented</span></div>
+      <div class="stat"><span class="stat-value">31</span><span class="stat-label">known patterns documented</span></div>
     </div>
   </div>
 
@@ -577,6 +577,16 @@
                 body:["Closed years are locked on purpose — transactions won't sync into them even if the bank connection is healthy.","Reopening isn't self-serve: submit a Re-Open Request to your TL (per the “Closing Prior Years” SOP). Only TLs/Managers have canReopenBooks by default.","Once approved and reopened, work gets done, then it's re-closed right away — this is not a tech ticket."]
             }},
             { label: "No — or not sure", next:true }
+          ]
+        },
+        {
+          q: "Did the Pro finish onboarding partway through a month, rather than on the 1st?",
+          opts: [
+            { label: "Yes — onboarding completed mid-month", out: {
+                type:"good", title:"Not a tech issue — partial first-month sync gap",
+                body:["When a Pro finishes onboarding mid-month, the initial sync only pulls transactions from the completion date forward — the earlier days of that month get missed, even when they're correctly reflected elsewhere (e.g. a payment that shows in the Pipe Capital Loan report but never reached Plaid).","Self-serve fix: Admin Panel → Payments Plan → Manage Send Accounting Data, pick the report format (CSV or Hurdlr CAF), set the date range to cover that onboarding month, then Send data. This re-runs the sync for that window and has recovered the missing transactions without a ticket.","Whenever there's doubt about incomplete data — not just this onboarding case — a data re-sync for the affected date range is worth trying before assuming it needs a ticket."]
+            }},
+            { label: "No — onboarding wasn't mid-month, or not sure", next:true }
           ]
         },
         {
@@ -891,7 +901,7 @@
   var FASTTRACK = {
     pipe: {
       name: "Pipe Capital mismatch",
-      body:["This is a known, ongoing engineering issue — please continue filing a tech ticket for every occurrence. Each example helps engineering track down the fix.","You'll be notified in #bookkeeper_chat when a repair is confirmed."]
+      body:["First check: did the Pro finish onboarding partway through the month in question? If so, try a data re-sync for that month first (Admin Panel → Payments Plan → Manage Send Accounting Data) — see the \"Pro finished onboarding mid-month\" check under Missing Transactions. That's a separate, self-serve-fixable sync gap, not the ongoing engineering issue below.","If onboarding timing isn't the cause (or the resync doesn't fix it): this is a known, ongoing engineering issue — please continue filing a tech ticket for every occurrence. Each example helps engineering track down the fix.","You'll be notified in #bookkeeper_chat when a repair is confirmed."]
     },
     prd: {
       name: "PRD / book month activation",
