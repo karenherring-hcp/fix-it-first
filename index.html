@@ -515,7 +515,7 @@
     <div class="stat-strip">
       <div class="stat"><span class="stat-value">31%</span><span class="stat-label">of tickets aren't tech issues</span></div>
       <div class="stat"><span class="stat-value">8</span><span class="stat-label">issue types covered</span></div>
-      <div class="stat"><span class="stat-value">31</span><span class="stat-label">known patterns documented</span></div>
+      <div class="stat"><span class="stat-value">32</span><span class="stat-label">known patterns documented</span></div>
     </div>
   </div>
 
@@ -544,6 +544,16 @@
                 body:["BKs sometimes archive transactions to clean up a view, then forget — they show up later as “missing.”","Restore the transaction(s) from Archive. No one else needs to be involved."]
             }},
             { label: "Checked — nothing archived", next:true }
+          ]
+        },
+        {
+          q: "Are the missing transactions from the last 3–5 days?",
+          opts: [
+            { label: "Yes — all within the last 3–5 days", out: {
+                type:"good", title:"Not a tech issue yet — bank feed delay, give it a few days",
+                body:["Some banks' data providers only pick up new activity every 2–3 days, not daily — and pending transactions at the bank don't come through the feed at all until they actually post/clear.","Confirmed example: Wells Fargo — the feed's last pickup was the afternoon of Monday 11/30, while Wells Fargo was still showing 9 transactions from that same day as pending. Those transactions hadn't failed to sync — they simply weren't postable yet.","If possible, have the Pro (or check the bank's own site/app) confirm whether the missing transactions are still showing as pending at the bank. If so, wait 3–5 business days and check again before filing a ticket.","If it's been 5+ days, or the transactions have since posted at the bank and still aren't showing, this delay no longer explains it — move on to the checks below."]
+            }},
+            { label: "No — older than 5 days, or not sure", next:true }
           ]
         },
         {
@@ -1152,7 +1162,7 @@
 </script>
 
 <footer>
-  <span>Sourced from Slack (#accounting_requests, #hurdlr-housecallpro-support, #hcp_help, #bookkeeper_chat) and Judy Gingerich's <a href="https://housecall.atlassian.net/wiki/spaces/INHA/pages/3871081125/Check+Here+First+Troubleshooting+Quick+Reference+Guide+for+BKs+and+TLs" target="_blank" rel="noopener">"Check Here First" SOP</a> &middot; last updated November 2026</span>
+  <span>Sourced from Slack (#accounting_requests, #hurdlr-housecallpro-support, #hcp_help, #bookkeeper_chat) and Judy Gingerich's <a href="https://housecall.atlassian.net/wiki/spaces/INHA/pages/3871081125/Check+Here+First+Troubleshooting+Quick+Reference+Guide+for+BKs+and+TLs" target="_blank" rel="noopener">"Check Here First" SOP</a> &middot; last updated December 2026</span>
   <span>Tight/Hurdlr changes often — flag anything stale to your TL</span>
 </footer>
 
