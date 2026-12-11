@@ -515,7 +515,7 @@
     <div class="stat-strip">
       <div class="stat"><span class="stat-value">31%</span><span class="stat-label">of tickets aren't tech issues</span></div>
       <div class="stat"><span class="stat-value">8</span><span class="stat-label">issue types covered</span></div>
-      <div class="stat"><span class="stat-value">33</span><span class="stat-label">known patterns documented</span></div>
+      <div class="stat"><span class="stat-value">34</span><span class="stat-label">known patterns documented</span></div>
     </div>
   </div>
 
@@ -544,6 +544,16 @@
                 body:["BKs sometimes archive transactions to clean up a view, then forget — they show up later as “missing.”","Restore the transaction(s) from Archive. No one else needs to be involved."]
             }},
             { label: "Checked — nothing archived", next:true }
+          ]
+        },
+        {
+          q: "Is this about a missing HCP Expense Card statement — and have you confirmed the Pro actually has HCP Expense Cards (not just an HCP Money account used for mobile check deposits)?",
+          opts: [
+            { label: "Confirmed — this Pro doesn't have/use HCP Expense Cards", out: {
+                type:"good", title:"Not a tech issue — no expense cards, no statement will exist",
+                body:["If a Pro has never had HCP Expense Cards, there is no monthly Expense Card statement to import for them — it isn't missing, it just doesn't exist.","Confirmed example: Water-Tite Plumbing (Org 668851) — their HCP Money account is only used for mobile check deposits, which move on to their linked bank account. That kind of account doesn't get a monthly statement.","If you see “Transfer into Expense Cards” lines in HCP Stripe Payments for a Pro without expense cards, that's usually HCP recovering a bounced/returned customer check from the Pro's card payouts — book those lines as the check-return recovery, not as a transfer to an expense card account.","Checking whether the Pro actually has expense cards before filing a ticket can resolve this without engineering."]
+            }},
+            { label: "Not about Expense Cards, or confirmed this Pro does have them", next:true }
           ]
         },
         {
